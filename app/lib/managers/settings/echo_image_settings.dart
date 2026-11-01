@@ -26,9 +26,10 @@ import 'settings_manager.dart';
 /// to deliver it, so each device has a base gain under Microphone gain
 /// ([micGainBaseDb]): 24 dB on both Echo Show 8 generations and 20 dB on
 /// both Echo Show 5 generations, the make-up gain of their old paths, 5 dB
-/// on the Echo Dot (2nd gen) and 27 dB on the Echo Dot (3rd gen), whose
+/// on the Echo Dot (2nd gen), 27 dB on the Echo Dot (3rd gen), whose
 /// microphones read room noise 27 dB lower than the 2nd gen's (-72
-/// against -45 dBFS). The slider stays the user's and moves from there, so
+/// against -45 dBFS), and 20 dB on the Echo Spot, whose old path had the
+/// Echo Show 5's gain. The slider stays the user's and moves from there, so
 /// its 0 dB is the device's right level. An Echo whose speaker needs it also
 /// starts with an equalizer of its own and the volumes that go with it
 /// ([equalizerPresets]), set once and the user's from then on. A gain set for the old path would add on top, so
@@ -37,12 +38,13 @@ import 'settings_manager.dart';
 /// canceller, so the echo it cancels stays the same.
 ///
 /// The image is told apart by its updater (SystemUpdateBridge.kt): `biscuit`
-/// is the Echo Dot image and `echo` an Echo Show image. The Shows share one
-/// updater, so the base gain goes by the device's codename: `crown` is the
-/// 1st generation Echo Show 8 and `athena` the 2nd generation one, `cronos`
-/// the 2nd generation Echo Show 5 and `checkers` the 1st generation one.
-/// The Echo Dots share the `biscuit` updater: `biscuit` is the 2nd
-/// generation Echo Dot and `donut` the 3rd generation one.
+/// is the Echo Dot image and `echo` an Echo Show or Echo Spot image. Those
+/// share one updater, so the base gain goes by the device's codename:
+/// `crown` is the 1st generation Echo Show 8 and `athena` the 2nd generation
+/// one, `cronos` the 2nd generation Echo Show 5 and `checkers` the 1st
+/// generation one, and `rook` the Echo Spot. The Echo Dots share the
+/// `biscuit` updater: `biscuit` is the 2nd generation Echo Dot and `donut`
+/// the 3rd generation one.
 class EchoImageSettings {
   EchoImageSettings(
     this._settings,
@@ -87,6 +89,7 @@ class EchoImageSettings {
     'checkers': 20,
     'biscuit': 5,
     'donut': 27,
+    'rook': 20,
   };
 
   /// The equalizer each Echo starts with, by codename, set by ear over our
