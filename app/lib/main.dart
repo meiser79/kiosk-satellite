@@ -26,6 +26,7 @@ import 'ui/key_nav.dart';
 import 'ui/mdi_icon.dart';
 import 'ui/kiosk_screen.dart';
 import 'ui/resized_image.dart';
+import 'ui/round_screen.dart';
 import 'ui/ui_scale.dart';
 import 'ui/setup_screen.dart';
 import 'ui/build_failure.dart';
@@ -396,14 +397,19 @@ class _KioskSatelliteAppState extends State<KioskSatelliteApp>
       // when focus reaches a page's first row. The Scale UI factor sits at
       // the same altitude for the same reason: every route, dialog and
       // overlay scales, with the WebViews opting back out (UiScaleExempt).
-      // The boundary is what Android 7 takes screenshots from.
+      // The boundary is what Android 7 takes screenshots from. A round
+      // screen's cut-off corners pad them all (RoundScreenPadding), outside
+      // the scaler, which divides the padding by its factor.
       builder: (context, child) => RepaintBoundary(
         key: ScreenCapture.flutterKey,
-        child: UiScaler(
-          scale: uiScaleFactor(container.settings.get(defs.uiScale)),
-          child: FocusTraversalGroup(
-            policy: KsTraversalPolicy(),
-            child: child!,
+        child: RoundScreenPadding(
+          round: container.kiosk.roundScreen,
+          child: UiScaler(
+            scale: uiScaleFactor(container.settings.get(defs.uiScale)),
+            child: FocusTraversalGroup(
+              policy: KsTraversalPolicy(),
+              child: child!,
+            ),
           ),
         ),
       ),
